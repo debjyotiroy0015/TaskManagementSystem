@@ -84,4 +84,22 @@ public class TaskItemController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpGet("filter")]
+    public async Task<IActionResult> GetFiltered([FromQuery] TaskQueryParameters query)
+    {
+        var userId = GetCurrentUserId();
+        var result = await _unitOfWork.TaskItems.GetFilteredTasksAsync(userId, query);
+
+        var mapped = _mapper.Map<IEnumerable<TaskItemDto>>(result.Items);
+
+        return Ok(new
+        {
+            Data = mapped,
+            result.TotalCount,
+            result.Page,
+            result.PageSize
+        });
+    }
+
 }

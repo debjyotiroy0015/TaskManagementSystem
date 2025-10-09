@@ -68,6 +68,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseMiddleware<TaskManagementSystem.API.Middleware.ExceptionHandlingMiddleware>();
+
 // JWT Authentication & Authorization
 app.UseAuthentication();
 app.UseAuthorization();
